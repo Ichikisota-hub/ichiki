@@ -1,0 +1,194 @@
+<title>12月ロープレ出席確認</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one column — your answer card on top, the per-date tally and member grid below */
+:root{
+  --bg:#f3f5f8; --card:#fff; --ink:#1f2933; --sub:#5f6b7a; --line:#e1e6ec;
+  --primary:#2563c9; --primary-ink:#fff; --field:#fff; --fieldline:#c9d1db; --chip:#e8ecf1;
+  --yes:#1f8a4c; --yes-bg:#e5f4ec; --maybe:#b7791f; --maybe-bg:#fbf1df; --no:#c0392b; --no-bg:#fbe7e5;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15181d; --card:#1e2228; --ink:#e6e9ee; --sub:#a0a9b5; --line:#2f353e;
+  --primary:#5b8ee6; --primary-ink:#0f1420; --field:#171a1f; --fieldline:#3a414b; --chip:#2a3038;
+  --yes:#5cc489; --yes-bg:#1c3326; --maybe:#e0a84a; --maybe-bg:#3a2f1a; --no:#ef7a68; --no-bg:#3a2220; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#15181d; --card:#1e2228; --ink:#e6e9ee; --sub:#a0a9b5; --line:#2f353e;
+  --primary:#5b8ee6; --primary-ink:#0f1420; --field:#171a1f; --fieldline:#3a414b; --chip:#2a3038;
+  --yes:#5cc489; --yes-bg:#1c3326; --maybe:#e0a84a; --maybe-bg:#3a2f1a; --no:#ef7a68; --no-bg:#3a2220; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1{margin:0;font-size:1.4rem;text-wrap:balance}
+.lead{margin:4px 0 0;color:var(--sub);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{margin:0 0 12px;font-size:1.05rem}
+label.lbl{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--fieldline);border-radius:8px;background:var(--field);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.dates{display:grid;gap:10px;margin:14px 0}
+.date-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.date-row .d{font-weight:700;font-variant-numeric:tabular-nums}
+.date-row .d small{font-weight:400;color:var(--sub);margin-left:6px}
+.seg{display:flex;gap:6px}
+.seg button{font:inherit;cursor:pointer;min-width:64px;padding:6px 10px;border-radius:8px;border:1px solid var(--fieldline);background:var(--field);color:var(--ink)}
+.seg button[aria-pressed=true][data-v=o]{background:var(--yes-bg);border-color:var(--yes);color:var(--yes);font-weight:700}
+.seg button[aria-pressed=true][data-v=t]{background:var(--maybe-bg);border-color:var(--maybe);color:var(--maybe);font-weight:700}
+.seg button[aria-pressed=true][data-v=x]{background:var(--no-bg);border-color:var(--no);color:var(--no);font-weight:700}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 20px;font-weight:700;background:var(--primary);color:var(--primary-ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.status{font-size:.88rem;color:var(--sub)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.t{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.t .d{font-weight:700;font-variant-numeric:tabular-nums}
+.t .n{display:flex;gap:10px;font-variant-numeric:tabular-nums;margin-top:4px;font-size:.9rem}
+.t .n b{font-size:1.25rem}
+.c-o{color:var(--yes)} .c-t{color:var(--maybe)} .c-x{color:var(--no)}
+.grid-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.note{text-align:left;white-space:normal;color:var(--sub);font-size:.85rem;min-width:120px}
+.mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700}
+.mark.o{background:var(--yes-bg);color:var(--yes)} .mark.t{background:var(--maybe-bg);color:var(--maybe)} .mark.x{background:var(--no-bg);color:var(--no)} .mark.none{color:var(--sub)}
+tr.me td:first-child{font-weight:700}
+.del{font:inherit;font-size:.75rem;cursor:pointer;border:1px solid var(--fieldline);background:transparent;color:var(--sub);border-radius:6px;padding:2px 6px;margin-left:6px}
+.empty{color:var(--sub);text-align:center;padding:18px 0}
+.notice{background:var(--chip);border-radius:8px;padding:10px 12px;font-size:.9rem}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>12月 ロープレ出席確認</h1>
+    <p class="lead">毎週金曜 20:00〜。参加できる日に ○、未定は △、不参加は × をつけて「回答する」を押してください。あとから何度でも変更できます。</p>
+  </header>
+
+  <section class="card" id="formCard">
+    <h2>あなたの回答</h2>
+    <div class="notice" id="notice" hidden></div>
+    <form id="form">
+      <label class="lbl" for="name">お名前</label>
+      <input type="text" id="name" maxlength="30" placeholder="例：山田" autocomplete="name">
+      <div class="dates" id="dates"></div>
+      <label class="lbl" for="note">ひとこと（任意）</label>
+      <input type="text" id="note" maxlength="100" placeholder="例：11日は20:30から参加">
+      <div class="actions" style="margin-top:14px">
+        <button type="submit" class="btn" id="save" disabled>回答する</button>
+        <span class="status" id="status" role="status">読み込み中…</span>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>日程ごとの人数</h2>
+    <div class="tally" id="tally"></div>
+  </section>
+
+  <section class="card">
+    <h2>メンバーの回答 <span class="status" id="count"></span></h2>
+    <div class="grid-wrap"><table id="table"></table></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const DATES=[
+    {k:'d1204',label:'12/4',dow:'金'},
+    {k:'d1211',label:'12/11',dow:'金'},
+    {k:'d1218',label:'12/18',dow:'金'},
+    {k:'d1225',label:'12/25',dow:'金'},
+  ];
+  const SYM={o:'○',t:'△',x:'×'};
+  const $=id=>document.getElementById(id);
+  let mine={}; let myId=null; let rows=[]; let isOwner=false; let col=null; let armed=null;
+
+  // 自分の回答ボタン
+  $('dates').innerHTML='';
+  DATES.forEach(d=>{
+    const row=document.createElement('div'); row.className='date-row';
+    const lab=document.createElement('div'); lab.className='d'; lab.textContent=d.label;
+    const s=document.createElement('small'); s.textContent='('+d.dow+') 20:00〜'; lab.appendChild(s);
+    const seg=document.createElement('div'); seg.className='seg'; seg.setAttribute('role','group'); seg.setAttribute('aria-label',d.label+'の出欠');
+    ['o','t','x'].forEach(v=>{
+      const b=document.createElement('button'); b.type='button'; b.dataset.v=v; b.dataset.k=d.k;
+      b.textContent=SYM[v]+(v==='o'?' 参加':v==='t'?' 未定':' 不参加'); b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',()=>{mine[d.k]=v; paintMine(); dirty();});
+      seg.appendChild(b);
+    });
+    row.append(lab,seg); $('dates').appendChild(row);
+  });
+  function paintMine(){
+    document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(mine[b.dataset.k]===b.dataset.v)));
+  }
+  function dirty(){ if(col) {$('save').disabled=false; $('status').textContent='未保存の変更があります';} }
+  $('name').addEventListener('input',dirty); $('note').addEventListener('input',dirty);
+
+  function render(){
+    // 集計
+    $('tally').replaceChildren(...DATES.map(d=>{
+      const c={o:0,t:0,x:0}; rows.forEach(r=>{const v=(r.a||{})[d.k]; if(c[v]!==undefined)c[v]++;});
+      const el=document.createElement('div'); el.className='t';
+      const h=document.createElement('div'); h.className='d'; h.textContent=d.label+'('+d.dow+')';
+      const n=document.createElement('div'); n.className='n';
+      [['o','参加'],['t','未定'],['x','不参加']].forEach(([v,l])=>{const sp=document.createElement('span'); sp.className='c-'+v; const b=document.createElement('b'); b.textContent=c[v]; sp.append(SYM[v]+' ',b); sp.title=l; n.appendChild(sp);});
+      el.append(h,n); return el;
+    }));
+    // 一覧
+    const t=$('table'); t.replaceChildren();
+    const thead=document.createElement('tr');
+    ['名前',...DATES.map(d=>d.label),'ひとこと'].forEach(x=>{const th=document.createElement('th'); th.textContent=x; thead.appendChild(th);});
+    t.appendChild(thead);
+    if(!rows.length){ const tr=document.createElement('tr'); const td=document.createElement('td'); td.colSpan=DATES.length+2; td.className='empty'; td.textContent=col?'まだ回答はありません。上のフォームから最初の回答をどうぞ。':'回答一覧を読み込み中…'; tr.appendChild(td); t.appendChild(tr); }
+    rows.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'ja')).forEach(r=>{
+      const tr=document.createElement('tr'); if(r.id===myId) tr.className='me';
+      const tdN=document.createElement('td'); tdN.textContent=(r.name||'（名前なし）')+(r.id===myId?'（あなた）':'');
+      if(isOwner && r.id!==myId){ const del=document.createElement('button'); del.className='del'; del.type='button'; del.textContent=armed===r.id?'本当に削除':'削除';
+        del.addEventListener('click',()=>{ if(armed!==r.id){armed=r.id; render(); setTimeout(()=>{if(armed===r.id){armed=null;render();}},4000); return;} armed=null; col.doc(r.id).delete().catch(()=>{$('status').textContent='削除できませんでした';}); });
+        tdN.appendChild(del); }
+      tr.appendChild(tdN);
+      DATES.forEach(d=>{const v=(r.a||{})[d.k]; const td=document.createElement('td'); const m=document.createElement('span'); m.className='mark '+(v||'none'); m.textContent=v?SYM[v]:'−'; td.appendChild(m); tr.appendChild(td);});
+      const tdNote=document.createElement('td'); tdNote.className='note'; tdNote.textContent=r.note||''; tr.appendChild(tdNote);
+      t.appendChild(tr);
+    });
+    $('count').textContent=rows.length?('（'+rows.length+'人）'):'';
+  }
+  render();
+
+  function fail(msg){ $('status').textContent=''; const n=$('notice'); n.textContent=msg; n.hidden=false; $('save').disabled=true; }
+
+  (async()=>{
+    const timer=setTimeout(()=>{ if(!col) fail('回答データを読み込めませんでした。ページを開き直してください。'); },10000);
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user){ clearTimeout(timer); fail('回答するには Claude にログインした状態でこのページを開いてください。'); return; }
+    myId=await user.id(); isOwner=(await user.isOwner())??false;
+    col=db.collection('rsvp');
+    col.onSnapshot(snap=>{
+      clearTimeout(timer);
+      rows=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
+      const me=rows.find(r=>r.id===myId);
+      if(me && $('save').disabled){ mine=Object.assign({},me.a||{}); $('name').value=me.name||''; $('note').value=me.note||''; paintMine(); }
+      if($('status').textContent==='読み込み中…') $('status').textContent=me?'回答済みです。変更したら「回答する」を押してください。':'';
+      render();
+    },()=>{ clearTimeout(timer); fail('回答データを読み込めませんでした。ページを開き直してください。'); });
+    if(!myId){ fail('回答するには Claude にログインした状態でこのページを開いてください。'); return; }
+    const canWrite=await user.can('data.write');
+    if(canWrite===false){ fail('このページは閲覧のみの権限で開かれています。回答するには、共有した人に「操作可能」以上の権限をもらってください。'); }
+  })();
+
+  $('form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!col||!myId) return;
+    const name=$('name').value.trim();
+    if(!name){ $('status').textContent='お名前を入力してください'; $('name').focus(); return; }
+    if(DATES.some(d=>!mine[d.k])){ $('status').textContent='すべての日程に ○△× をつけてください'; return; }
+    $('save').disabled=true; $('status').textContent='保存中…';
+    try{
+      await col.doc(myId).set({name, a:Object.assign({},mine), note:$('note').value.trim(), updatedAt:Date.now()});
+      $('status').textContent='回答しました。ありがとうございます！';
+    }catch(err){
+      $('save').disabled=false;
+      $('status').textContent=(err&&err.code==='not_granted')?'回答する権限がありません。共有した人に確認してください。':'保存できませんでした。もう一度押してください。';
+    }
+  });
+})();
+</script>
