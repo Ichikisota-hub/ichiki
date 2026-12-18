@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>目標逆算と日報</title>
+<meta name="claude:search" content="営業チームの目標逆算ツールと日報トラッカー。稼ぎたい金額から売上目標・件数目標・日割り・1時間あたりの生産性を逆算し、毎日の稼働時間・ピンポン数・対面数・獲得件数を記録して進捗を見る。白地に黒と朱色の大きな数字で示すレポート風の画面で、周知用の文面もコピーできる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f4efec);--sub:light-dark(#5c5c5c,#b5aaa4);--line:light-dark(#e4e4e4,#3a2f2a);--red:#ff4a1c;--soft:light-dark(#fff1ec,#2a1610);--field:light-dark(#f6f6f6,#1e1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+h1,h2{font-family:"Sofia Sans Condensed","Noto Sans JP",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}
+p{margin:.3em 0}
+.lead{color:var(--sub);max-width:62ch}
+.hero{background:var(--red);color:#fff}
+.hero .lead{color:#fff;opacity:.92}
+.hero h1{color:#fff}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.nav a{color:#fff;border:2px solid #fff;border-radius:99px;padding:8px 16px;text-decoration:none;font-weight:600}
+.nav a:focus-visible,.nav a:hover{background:#fff;color:var(--red)}
+.grid{display:grid;gap:clamp(16px,3vw,40px);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+input,select,textarea{font:16px/1.3 inherit;font-family:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button{font:600 16px/1 inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button.small{min-height:36px;padding:0 10px;font-size:14px;border-width:1px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
+.big div{background:var(--bg);padding:14px 16px}
+.big b{display:block;font:800 clamp(34px,5vw,54px)/1 "Sofia Sans Condensed","Noto Sans JP",sans-serif}
+.big .hot b{color:var(--red)}
+.big span{font-size:14px;color:var(--sub)}
+.funnel{display:grid;gap:8px;margin-top:20px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:15px}
+.bar{height:28px;background:var(--field);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.row.red .bar i{background:var(--red)}
+.row em{font-style:normal;font-weight:600;text-align:right}
+.alt{background:var(--soft)}
+.daily{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) auto;gap:10px;align-items:end}
+@media(max-width:900px){.daily{grid-template-columns:repeat(3,minmax(0,1fr))}.daily button{grid-column:span 3}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--sub);font-weight:600}
+.chart{display:flex;align-items:flex-end;gap:4px;height:180px;border-bottom:2px solid var(--ink);margin-top:24px;position:relative}
+.chart .c{flex:1;max-width:56px;background:var(--ink);min-height:2px;position:relative}
+.chart .c.ok{background:var(--red)}
+.chart .goal{position:absolute;left:0;right:0;border-top:2px dashed var(--red)}
+.chart .goal span{position:absolute;right:0;top:-22px;font-size:13px;color:var(--red);font-weight:600;background:var(--bg);padding:0 4px}
+.legend{font-size:13px;color:var(--sub);margin-top:6px}
+.note{font-size:13px;color:var(--sub)}
+.msg{white-space:pre-wrap;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:15px;min-height:200px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.status{font-size:14px;color:var(--red);font-weight:600}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.tips div{border-top:3px solid var(--ink);padding-top:10px}
+.tips div.r{border-color:var(--red)}
+.tips b{display:block;margin-bottom:4px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}.form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.bar i,.chart .c{transition:height .3s,width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero"><div class="wrap">
+  <h1>目標は「いくら稼ぎたいか」から逆算する</h1>
+  <p class="lead">売上目標 → 件数目標 → 日割り → 1時間あたりの件数まで落とし込み、毎日の日報で「あと何件か」を全員が見られるようにする。</p>
+  <nav class="nav"><a href="#plan">逆算</a><a href="#log">日報と進捗</a><a href="#share">周知文</a></nav>
+</div></header>
+
+<section class="band" id="plan"><div class="wrap grid">
+  <div>
+    <h2>逆算の前提</h2>
+    <p class="lead">数字を変えると右側がすぐ変わります。</p>
+    <div class="form" style="margin-top:16px">
+      <label>稼ぎたい金額（月・円）<input id="earn" type="number" inputmode="numeric" min="0" step="10000"></label>
+      <label>1件あたりの報酬（円）<input id="per" type="number" inputmode="numeric" min="1" step="1000"></label>
+      <label>月の件数目標（上方修正後）<input id="goal" type="number" inputmode="decimal" min="0" step="1"></label>
+      <label>月の稼働日数<input id="days" type="number" inputmode="numeric" min="1" step="1"></label>
+      <label>1日の稼働時間<input id="hours" type="number" inputmode="decimal" min="0.5" step="0.5"></label>
+      <label>ピンポン→対面率（%）<input id="r1" type="number" inputmode="decimal" min="0.1" max="100" step="0.5"></label>
+      <label>対面→獲得率（%）<input id="r2" type="number" inputmode="decimal" min="0.1" max="100" step="0.5"></label>
+      <label>件数目標の決め方<select id="mode"><option value="earn">稼ぎたい金額から計算</option><option value="goal">月の件数目標を使う</option></select></label>
+    </div>
+    <p class="note" style="margin-top:10px">初期値は例です。1件あたりの報酬・各率は実際の数字に置き換えてください。</p>
+  </div>
+  <div>
+    <div class="big" id="kpi"></div>
+    <div class="funnel" id="funnel"></div>
+    <p class="note" style="margin-top:8px" id="funnelNote"></p>
+  </div>
+</div></section>
+
+<section class="band alt" id="log"><div class="wrap">
+  <h2 id="logTitle">日報と進捗</h2>
+  <p class="lead" id="logLead"></p>
+  <form class="daily" id="dform" style="margin-top:18px">
+    <label>日付<input id="d_date" type="date" required></label>
+    <label>稼働時間<input id="d_h" type="number" inputmode="decimal" min="0" step="0.5" required></label>
+    <label>ピンポン数<input id="d_p" type="number" inputmode="numeric" min="0" step="1" required></label>
+    <label>対面数<input id="d_f" type="number" inputmode="numeric" min="0" step="1" required></label>
+    <label>獲得件数<input id="d_w" type="number" inputmode="decimal" min="0" step="1" required></label>
+    <label>売上（円・空欄なら件数×報酬）<input id="d_s" type="number" inputmode="numeric" min="0" step="1000"></label>
+    <button type="submit" id="addBtn">記録する</button>
+  </form>
+  <div class="big" id="prog" style="margin-top:24px"></div>
+  <div class="chart" id="chart" aria-label="日別の獲得件数"></div>
+  <p class="legend">棒は日ごとの獲得件数（朱色は日割り目標を達成した日）。点線は日割り目標。</p>
+  <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>日付</th><th>稼働</th><th>ピンポン</th><th>対面</th><th>獲得</th><th>売上</th><th>何時間に1件</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="acts">
+    <button type="button" class="ghost" id="undo">直前の操作を取り消す</button>
+    <button type="button" class="ghost" id="clear">日報をすべて消す</button>
+    <span class="status" id="st" role="status"></span>
+  </div>
+  <p class="note" id="sampleNote">表の初期データは例です。「日報をすべて消す」で空にしてから記録してください。データはこのブラウザにだけ保存されます。</p>
+</div></section>
+
+<section class="band" id="share"><div class="wrap grid">
+  <div>
+    <h2>全体周知の文面</h2>
+    <p class="lead">上方修正した内容は全体に周知する。上の数字から自動で作るので、そのまま貼り付けられます。</p>
+    <div class="form" style="margin-top:16px">
+      <label>エリア・チーム名<input id="area" type="text"></label>
+      <label>後半戦の1日平均目標（件）<input id="ave" type="number" inputmode="decimal" min="0" step="0.1"></label>
+    </div>
+    <label style="margin-top:12px">追記（任意）<textarea id="extra" rows="3"></textarea></label>
+    <div class="tips">
+      <div class="r"><b>auひきの追いかけ</b>取りこぼしをその日のうちに追う。</div>
+      <div><b>リーダー陣で日割りを出す</b>何件が目標か、1日ごとに数字で渡す。</div>
+      <div><b>役割の確認</b>周知したら、誰が何をやるかを必ず確認する。</div>
+    </div>
+  </div>
+  <div>
+    <div class="msg" id="msg"></div>
+    <div class="acts"><button type="button" id="copy">文面をコピー</button><span class="status" id="cst" role="status"></span></div>
+  </div>
+</div></section>
+
+<script>
+{
+const KEY='ichiki-sales-target-v1';
+const $=i=>document.getElementById(i);
+const yen=n=>Math.round(n).toLocaleString('ja-JP')+'円';
+const num=(n,d=1)=>isFinite(n)?(+n.toFixed(d)).toLocaleString('ja-JP'):'–';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ymd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const daysAgo=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+const P=['earn','per','goal','days','hours','r1','r2','mode','area','ave','extra'];
+const sample=()=>[[9,8,60,14,1],[8,7,55,12,0],[7,9,72,16,1],[6,8,64,15,1],[5,6,40,9,0],[4,8,66,13,1],[3,9,70,17,2],[2,8,58,12,1],[1,7,52,11,0]]
+  .map(([k,h,p,f,w])=>({id:'s'+k,date:daysAgo(k),h,p,f,w,s:null}));
+const defaults={earn:300000,per:15000,goal:18,days:22,hours:8,r1:20,r2:8,mode:'goal',area:'渋谷',ave:2.0,extra:'',log:sample(),sample:true};
+
+let S;
+try{S=Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S={...defaults}}
+const hist=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const push=()=>{hist.push(JSON.stringify(S.log));if(hist.length>30)hist.shift()};
+
+function plan(){
+  const g=S.mode==='earn'?Math.ceil(S.earn/Math.max(S.per,1)):+S.goal;
+  const perDay=g/Math.max(S.days,1);
+  const hrsPerWin=(S.days*S.hours)/Math.max(g,0.0001);
+  const faces=perDay/(S.r2/100);
+  const pings=faces/(S.r1/100);
+  return{g,perDay,hrsPerWin,faces,pings,sales:g*S.per};
+}
+
+function renderPlan(){
+  const p=plan();
+  $('kpi').innerHTML=[
+    ['月の件数目標',num(p.g,0)+'件','hot'],
+    ['日割り',num(p.perDay,2)+'件/日',''],
+    ['何時間に1件',num(p.hrsPerWin,1)+'時間',''],
+    ['売上目標',yen(p.sales),'']
+  ].map(([l,v,c])=>`<div class="${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+  const rows=[['ピンポン',p.pings],['対面',p.faces],['獲得',p.perDay]];
+  const mx=Math.max(p.pings,1);
+  $('funnel').innerHTML='<p style="font-weight:600;margin:0">1日にこれだけ必要</p>'+rows.map(([l,v],i)=>`<div class="row ${i==2?'red':''}"><span>${l}</span><div class="bar"><i style="width:${Math.max(v/mx*100,1.5)}%"></i></div><em>${num(v,1)}</em></div>`).join('');
+  $('funnelNote').textContent=`1件取るのに ピンポン約${num(1/(S.r1/100*S.r2/100),0)}件・対面約${num(1/(S.r2/100),1)}件 の計算です。1時間あたり ピンポン${num(p.pings/Math.max(S.hours,0.5),1)}件が目安。`;
+}
+
+function stats(){
+  const L=S.log, t=L.reduce((a,r)=>(a.h+=+r.h,a.p+=+r.p,a.f+=+r.f,a.w+=+r.w,a.s+=r.s==null?r.w*S.per:+r.s,a),{h:0,p:0,f:0,w:0,s:0});
+  return t;
+}
+
+function renderLog(){
+  const p=plan(),t=stats(),L=[...S.log].sort((a,b)=>a.date<b.date?-1:1);
+  const n=L.length, left=Math.max(p.g-t.w,0), daysLeft=Math.max(S.days-n,0);
+  const need=daysLeft?left/daysLeft:left;
+  $('logTitle').textContent=left>0?`${num(p.g,0)}件まで、あと${num(left,0)}件`:`${num(p.g,0)}件を達成`;
+  $('logLead').textContent=`稼働${n}日で${num(t.w,0)}件。残り${daysLeft}日なら1日${num(need,2)}件ペースが必要です。`;
+  $('prog').innerHTML=[
+    ['あと何件',num(left,0)+'件','hot'],
+    ['残り日の必要ペース',num(need,2)+'件/日',''],
+    ['実績：何時間に1件',t.w?num(t.h/t.w,1)+'時間':'–',''],
+    ['ピンポン→対面',t.p?num(t.f/t.p*100,1)+'%':'–',''],
+    ['対面→獲得',t.f?num(t.w/t.f*100,1)+'%':'–',''],
+    ['売上累計',yen(t.s),'']
+  ].map(([l,v,c])=>`<div class="${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+  const mx=Math.max(p.perDay*1.4,...L.map(r=>+r.w),1);
+  $('chart').innerHTML=L.map(r=>`<div class="c ${+r.w>=p.perDay?'ok':''}" style="height:${+r.w/mx*100}%" title="${esc(r.date)}：${esc(r.w)}件"></div>`).join('')+`<div class="goal" style="bottom:${p.perDay/mx*100}%"><span>日割り ${num(p.perDay,2)}件</span></div>`;
+  $('tbl').tBodies[0].innerHTML=[...L].reverse().map(r=>{
+    const d=ymd(r.date),s=r.s==null?r.w*S.per:+r.s;
+    return `<tr><td>${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）</td><td>${esc(r.h)}h</td><td>${esc(r.p)}</td><td>${esc(r.f)}</td><td>${esc(r.w)}</td><td>${yen(s)}</td><td>${+r.w?num(r.h/r.w,1)+'h':'–'}</td><td><button type="button" class="ghost small" data-del="${esc(r.id)}">削除</button></td></tr>`}).join('')||'<tr><td colspan="8">まだ記録がありません。上のフォームから今日の数字を入れてください。</td></tr>';
+  $('sampleNote').hidden=!S.sample;
+  $('undo').disabled=!hist.length;
+}
+
+function renderMsg(){
+  const p=plan(),t=stats(),left=Math.max(p.g-t.w,0);
+  const a=S.area||'チーム';
+  $('msg').textContent=
+`【${a}】目標の上方修正について
+
+${a}の月目標を ${num(p.g,0)}件 に上方修正します。
+現在 ${num(t.w,0)}件、あと ${num(left,0)}件 です。
+
+■ 数字の考え方
+・目標は「いくら稼ぎたいか」から逆算する（売上目標と件数目標の両方を使う）
+・日割りは 1日 ${num(p.perDay,2)}件
+・稼働時間で見ると ${num(p.hrsPerWin,1)}時間に1件 のペース
+・1件取るには ピンポン約${num(1/(S.r1/100*S.r2/100),0)}件・対面約${num(1/(S.r2/100),1)}件
+・後半戦は 1日平均 ${num(+S.ave,1)}件 を目標にします
+
+■ お願い
+・日報に「稼働時間・ピンポン数・対面数・獲得件数」を毎日入れてください
+・auひきの追いかけを必ずやり切ってください
+・リーダー陣から各自の目標件数と日割りを出します。役割を必ず確認してください${S.extra?'\n\n'+S.extra:''}`;
+}
+
+function render(){renderPlan();renderLog();renderMsg();save()}
+
+function fill(){P.forEach(k=>{$(k).value=S[k]})}
+P.forEach(k=>$(k).addEventListener('input',e=>{const v=e.target.value;S[k]=e.target.type==='number'?(v===''?0:+v):v;render()}));
+
+$('d_date').value=today();
+$('dform').addEventListener('submit',e=>{
+  e.preventDefault();
+  push();
+  if(S.sample){S.log=[];S.sample=false}
+  const r={id:'r'+Date.now(),date:$('d_date').value||today(),h:+$('d_h').value,p:+$('d_p').value,f:+$('d_f').value,w:+$('d_w').value,s:$('d_s').value===''?null:+$('d_s').value};
+  S.log=S.log.filter(x=>x.date!==r.date).concat(r);
+  ['d_h','d_p','d_f','d_w','d_s'].forEach(i=>$(i).value='');
+  $('st').textContent=`${r.date} の日報を記録しました（同じ日付は上書き）`;
+  render();
+});
+$('tbl').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)return;push();S.log=S.log.filter(r=>r.id!==id);$('st').textContent='1件削除しました';render()});
+$('undo').addEventListener('click',()=>{if(!hist.length)return;S.log=JSON.parse(hist.pop());$('st').textContent='取り消しました';render()});
+let armed=0;
+$('clear').addEventListener('click',()=>{
+  if(!armed){armed=1;$('clear').textContent='もう一度押すと消えます';setTimeout(()=>{armed=0;$('clear').textContent='日報をすべて消す'},4000);return}
+  armed=0;$('clear').textContent='日報をすべて消す';push();S.log=[];S.sample=false;$('st').textContent='日報を空にしました（取り消し可）';render();
+});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('msg').textContent);$('cst').textContent='コピーしました'}
+  catch(e){const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cst').textContent='選択しました。長押しでコピーしてください'}
+});
+
+addEventListener('claude:export',e=>e.detail.setRows('#tbl',S.log.map(r=>({日付:r.date,稼働時間:r.h,ピンポン:r.p,対面:r.f,獲得:r.w,売上:r.s==null?r.w*S.per:r.s}))));
+
+const start=d=>{if(d&&d.S)S=Object.assign({},S,d.S);fill();render()};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
