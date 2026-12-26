@@ -9,77 +9,79 @@
 <style>
 :root{
   --bg:#f3f5f8; --card:#fff; --ink:#1f2933; --sub:#5f6b7a; --line:#e1e6ec;
-  --accent:#2563c9; --accent-ink:#fff; --primary:#2563c9; --err:#d0342c; --ok:#1f8a4c;
+  --accent:#2563c9; --accent-ink:#fff; --primary:#2563c9; --err:#c42f27; --ok:#1b7a43;
   --soft:#f5f8fc; --field:#fff; --fieldline:#c9d1db; --chip:#e8ecf1; --th:#f5f7fa; --sel:#eaf1fc; --staffbg:#f5f7fa; --errbg:#fdecea;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#15181d; --card:#1e2228; --ink:#e6e9ee; --sub:#a0a9b5; --line:#2f353e; --accent:#3b74d6; --primary:#5b8ee6; --err:#ef7a68; --ok:#5cc489;
+  --bg:#15181d; --card:#1e2228; --ink:#e6e9ee; --sub:#a0a9b5; --line:#2f353e; --accent:#2f6bd0; --primary:#5b8ee6; --err:#ef7a68; --ok:#5cc489;
   --soft:#222831; --field:#171a1f; --fieldline:#3a414b; --chip:#2a3038; --th:#242930; --sel:#1f3050; --staffbg:#1b1f25; --errbg:#3a2220; color-scheme:dark } }
 :root[data-theme="dark"]{
-  --bg:#15181d; --card:#1e2228; --ink:#e6e9ee; --sub:#a0a9b5; --line:#2f353e; --accent:#3b74d6; --primary:#5b8ee6; --err:#ef7a68; --ok:#5cc489;
+  --bg:#15181d; --card:#1e2228; --ink:#e6e9ee; --sub:#a0a9b5; --line:#2f353e; --accent:#2f6bd0; --primary:#5b8ee6; --err:#ef7a68; --ok:#5cc489;
   --soft:#222831; --field:#171a1f; --fieldline:#3a414b; --chip:#2a3038; --th:#242930; --sel:#1f3050; --staffbg:#1b1f25; --errbg:#3a2220; color-scheme:dark }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.7;font-size:16px}
-.wrap{max-width:720px;margin:0 auto;padding-block:16px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{background:var(--accent);color:var(--accent-ink);padding:20px 16px;text-align:center}
-header.top h1{margin:0;font-size:1.35rem;letter-spacing:.04em}
-header.top p{margin:4px 0 0;font-size:.9rem;opacity:.95}
-.steps{display:flex;gap:6px;margin:16px 0}
-.steps span{flex:1;text-align:center;font-size:.8rem;padding:6px 4px;border-radius:999px;background:var(--chip);color:var(--sub)}
-.steps span.on{background:var(--primary);color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 16px;margin:14px 0}
-.card h2{margin:0 0 12px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
-.card h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem}
-.lead{font-size:.92rem;color:var(--sub);margin:0 0 8px}
-.f{margin:14px 0}
-.f > label, .f > .lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
-.req,.opt{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
-.req{background:var(--err);color:#fff}
+.wrap{max-width:720px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--accent);color:var(--accent-ink);padding:24px 16px;text-align:center}
+header.top h1{margin:0;font-size:20px;letter-spacing:.04em}
+header.top p{margin:4px 0 0;font-size:14px;opacity:.95}
+.steps{display:flex;gap:8px;margin:16px 0}
+.steps span{flex:1;text-align:center;font-size:14px;padding:8px 4px;border-radius:999px;background:var(--chip);color:var(--sub)}
+.steps span.on{background:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 16px;margin:16px 0}
+.card h2{margin:0 0 16px;font-size:20px;display:flex;align-items:center;gap:8px}
+.card h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px}
+.lead{font-size:14px;color:var(--sub);margin:0 0 8px}
+.f{margin:16px 0}
+.f > label, .f > .lbl{display:block;font-weight:600;font-size:16px;margin-bottom:4px}
+.req,.opt{display:inline-block;font-size:14px;font-weight:700;padding:0px 8px;border-radius:8px;margin-left:8px;vertical-align:2px}
+.req{background:var(--err);color:var(--card)}
 .opt{background:var(--chip);color:var(--sub)}
-.hint{font-size:.82rem;color:var(--sub);margin-top:3px}
+p.hint{margin-bottom:16px}
+.hint{font-size:14px;color:var(--sub);margin-top:4px}
 input[type=text],input[type=tel],input[type=email],input[type=url],input[type=date],select,textarea{
-  width:100%;font:inherit;padding:10px 12px;border:1px solid var(--fieldline);border-radius:8px;background:var(--field);color:var(--ink)}
+  width:100%;min-height:44px;font:inherit;padding:8px;border:1px solid var(--fieldline);border-radius:8px;background:var(--field);color:var(--ink)}
 textarea{min-height:90px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
-.row{display:flex;gap:10px}
+.row{display:flex;gap:8px}
 .row > *{flex:1;min-width:0}
-.row .sm{flex:0 0 auto}
+.row .sm{flex:0 0 auto;width:auto}
 .zip{display:flex;gap:8px;align-items:center}
 .zip input{max-width:160px}
+input[type=radio],input[type=checkbox]{font:inherit;margin:0}
 button{font:inherit;cursor:pointer}
-.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;border:0;border-radius:8px;padding:16px 16px;font-weight:700}
 .btn.sub{background:var(--chip);color:var(--ink)}
-.btn.pri{background:var(--primary);color:#fff}
-.btn.sm{padding:8px 12px;font-size:.85rem;font-weight:600}
+.btn.pri{background:var(--accent);color:#fff}
+.btn.sm{padding:8px 16px;font-size:14px;font-weight:600}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
-.choices label{display:flex;align-items:center;gap:6px;border:1px solid var(--fieldline);border-radius:8px;padding:8px 12px;background:var(--field);font-weight:400;cursor:pointer}
+.choices label{min-height:44px;display:flex;align-items:center;gap:8px;border:1px solid var(--fieldline);border-radius:8px;padding:8px 16px;background:var(--field);font-weight:400;cursor:pointer}
 .choices input{accent-color:var(--primary);width:18px;height:18px;margin:0}
 .choices label:has(input:checked){border-color:var(--primary);background:var(--sel)}
-.sub-box{background:var(--soft);border-left:4px solid var(--accent);padding:4px 12px 8px;border-radius:6px;margin-top:8px}
-.err-msg{color:var(--err);font-size:.82rem;margin-top:4px;display:none}
+.sub-box{background:var(--soft);border-left:4px solid var(--accent);padding:4px 16px 8px;border-radius:8px;margin-top:8px}
+.err-msg{color:var(--err);font-size:14px;margin-top:4px;display:none}
 .f.invalid .err-msg{display:block}
 .f.invalid input,.f.invalid select,.f.invalid .choices label{border-color:var(--err)}
-.alert{background:var(--errbg);color:var(--err);border-radius:8px;padding:10px 12px;font-size:.9rem;display:none}
+.alert{background:var(--errbg);color:var(--err);border-radius:8px;padding:8px 16px;font-size:14px;display:none}
 .alert.show{display:block}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 .actions .btn{min-width:180px}
-details.staff{background:var(--staffbg);border:1px dashed var(--fieldline);border-radius:12px;padding:12px 16px;margin:14px 0}
-details.staff summary{cursor:pointer;font-weight:700;color:var(--sub)}
-.consent{font-size:.88rem}
+details.staff{background:var(--staffbg);border:1px dashed var(--fieldline);border-radius:8px;padding:16px 16px;margin:16px 0}
+details.staff summary{padding:8px 0;min-height:44px;cursor:pointer;font-weight:700;color:var(--sub)}
+.consent{display:block;padding:8px 0;font-size:14px}
 .hidden{display:none !important}
 /* confirm */
-table.cf{width:100%;border-collapse:collapse;font-size:.92rem}
-table.cf th,table.cf td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+table.cf{width:100%;border-collapse:collapse;font-size:14px}
+table.cf th,table.cf td{border:1px solid var(--line);padding:8px 8px;vertical-align:top;text-align:left}
 table.cf th{background:var(--th);width:38%;font-weight:600}
 table.cf td{white-space:pre-wrap;word-break:break-all}
 table.cf tr.sec th{background:var(--accent);color:#fff;text-align:left}
 table.cf td.empty{color:var(--sub)}
-.copy{float:right;margin-left:6px;border:1px solid var(--fieldline);background:var(--field);border-radius:6px;font-size:.72rem;padding:2px 8px;color:var(--sub)}
+.copy{float:right;min-width:44px;min-height:44px;margin-left:8px;border:1px solid var(--fieldline);background:var(--field);border-radius:8px;font-size:14px;padding:4px 8px;color:var(--sub)}
 .copy.done{color:var(--ok);border-color:var(--ok)}
-.done-box{text-align:center;padding:30px 16px}
-.done-box .ic{font-size:2.4rem;color:var(--ok)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2a28;color:#fff;padding:10px 16px;border-radius:8px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.done-box{text-align:center;padding:32px 16px}
+.done-box .ic{font-size:28px;color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2a28;color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 @media (max-width:480px){
   .row.wrap-sm{flex-direction:column;gap:0}
@@ -245,7 +247,7 @@ table.cf td.empty{color:var(--sub)}
             <option value="PM">午後（12〜18時）</option>
             <option value="指定時間あり">時間を指定する</option>
           </select>
-          <input type="text" id="callTimeDetail" class="hidden" placeholder="例：19時以降" style="margin-top:6px">
+          <input type="text" id="callTimeDetail" class="hidden" placeholder="例：19時以降" style="margin-top:8px">
         </div>
       </div>
     </section>
@@ -526,8 +528,8 @@ table.cf td.empty{color:var(--sub)}
       <h2 style="justify-content:center">ご入力ありがとうございました</h2>
       <p>下のボタンから担当者へ送信してください。<br>（担当者の端末でご入力の場合は、そのまま担当者へお渡しください）</p>
       <div class="actions">
-        <a class="btn pri" id="lineBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;text-align:center">LINEで送る</a>
-        <button type="button" class="btn pri" id="mailBtn">メールで送る</button>
+        <a class="btn pri" id="lineBtn" href="#" target="_blank" rel="noopener">LINEで送る</a>
+        <button type="button" class="btn sub" id="mailBtn">メールで送る</button>
         <button type="button" class="btn sub" id="copyAllBtn">内容をコピー</button>
       </div>
     </div>
@@ -648,7 +650,7 @@ table.cf td.empty{color:var(--sub)}
 
   // スマートバリュー 4行
   $('svList').innerHTML = [1,2,3,4].map(i =>
-    `<div class="row" style="margin-top:6px"><input type="tel" id="svTel${i}" placeholder="${i}. 携帯番号" inputmode="tel"><input type="text" id="svName${i}" placeholder="名義（例：山田太郎）"></div>`).join('');
+    `<div class="row" style="margin-top:8px"><input type="tel" id="svTel${i}" placeholder="${i}. 携帯番号" inputmode="tel"><input type="text" id="svName${i}" placeholder="名義（例：山田太郎）"></div>`).join('');
   [1,2,3,4].forEach(i => $('svTel'+i).addEventListener('blur', e => { e.target.value = fmtTel(e.target.value); }));
 
   /* ---------- URLパラメータ（担当者情報の事前設定） ---------- */

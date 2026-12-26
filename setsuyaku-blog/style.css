@@ -5,14 +5,15 @@
 }
 
 :root {
+  /* メイン色は緑1色。他はグレー系（ルールは DESIGN.md） */
   --green: #4A7C59;
-  --green-light: #D8EDDF;
-  --orange: #F4A261;
+  --green-dark: #3A6347;
   --text: #2D3436;
-  --text-light: #636e72;
+  --text-light: #5A6569;
   --bg: #FAFAFA;
+  --surface: #F1F3F4;
   --white: #FFFFFF;
-  --border: #E8E8E8;
+  --border: #DFE3E5;
   --shadow: 0 2px 12px rgba(0,0,0,0.08);
 }
 
@@ -31,6 +32,54 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+/* ===== BUTTONS =====
+   .btn は控えめな枠線。塗りつぶしの .btn-primary は1画面に1つだけ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 24px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--green-dark);
+}
+
+.btn-block {
+  display: flex;
+}
+
+.btn-disabled,
+.btn-disabled:hover {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-light);
+  cursor: default;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 
 /* ===== HEADER ===== */
@@ -58,20 +107,23 @@ header {
 }
 
 .logo-main {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--green);
   letter-spacing: 0.05em;
 }
 
 .logo-sub {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--text-light);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 nav a {
-  margin-left: 20px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: 24px;
   font-size: 14px;
   color: var(--text-light);
   font-weight: 500;
@@ -84,22 +136,21 @@ nav a:hover {
 
 /* ===== HERO ===== */
 .hero {
-  background: linear-gradient(135deg, var(--green) 0%, #6BAF81 100%);
+  background: var(--green);
   color: white;
-  padding: 60px 24px;
+  padding: 48px 24px;
   text-align: center;
 }
 
 .hero h1 {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   line-height: 1.4;
 }
 
 .hero p {
   font-size: 16px;
-  opacity: 0.9;
   max-width: 500px;
   margin: 0 auto;
 }
@@ -108,10 +159,10 @@ nav a:hover {
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 40px 24px;
+  padding: 48px 24px;
   display: grid;
   grid-template-columns: 1fr 300px;
-  gap: 40px;
+  gap: 48px;
 }
 
 /* ===== ARTICLE CARDS ===== */
@@ -120,8 +171,8 @@ nav a:hover {
   font-weight: 700;
   color: var(--text);
   margin-bottom: 24px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--green-light);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--surface);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -139,12 +190,14 @@ nav a:hover {
 .card-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 24px;
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
   background: var(--white);
-  border-radius: 12px;
+  border-radius: 8px;
   overflow: hidden;
   box-shadow: var(--shadow);
   transition: transform 0.2s, box-shadow 0.2s;
@@ -159,30 +212,32 @@ nav a:hover {
   width: 100%;
   height: 160px;
   object-fit: cover;
-  background: var(--green-light);
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 48px;
+  font-size: 28px;
 }
 
 .card-body {
+  flex: 1;
   padding: 16px;
 }
 
 .card-tag {
+  line-height: 1.4;
   display: inline-block;
-  background: var(--green-light);
-  color: var(--green);
-  font-size: 11px;
+  background: var(--surface);
+  color: var(--text-light);
+  font-size: 14px;
   font-weight: 600;
-  padding: 3px 10px;
+  padding: 4px 8px;
   border-radius: 20px;
   margin-bottom: 8px;
 }
 
 .card-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
   margin-bottom: 8px;
@@ -190,44 +245,30 @@ nav a:hover {
 }
 
 .card-meta {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-light);
 }
 
-.card-link {
-  display: block;
-  text-align: center;
-  background: var(--green);
-  color: white;
-  padding: 10px;
-  margin: 12px 16px 16px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.2s;
-}
-
-.card-link:hover {
-  background: #3a6347;
-  text-decoration: none;
+.card .btn {
+  margin: 0 16px 16px;
 }
 
 /* ===== SIDEBAR ===== */
 .sidebar-widget {
   background: var(--white);
-  border-radius: 12px;
-  padding: 20px;
+  border-radius: 8px;
+  padding: 24px;
   box-shadow: var(--shadow);
   margin-bottom: 24px;
 }
 
 .widget-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text);
   margin-bottom: 16px;
   padding-bottom: 8px;
-  border-bottom: 2px solid var(--green-light);
+  border-bottom: 2px solid var(--surface);
 }
 
 .category-list {
@@ -235,7 +276,6 @@ nav a:hover {
 }
 
 .category-list li {
-  padding: 8px 0;
   border-bottom: 1px solid var(--border);
   font-size: 14px;
 }
@@ -247,15 +287,18 @@ nav a:hover {
 .category-list a {
   color: var(--text);
   display: flex;
+  align-items: center;
   justify-content: space-between;
+  min-height: 44px;
 }
 
 .category-count {
-  background: var(--green-light);
-  color: var(--green);
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 10px;
+  line-height: 1.4;
+  background: var(--surface);
+  color: var(--text-light);
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 8px;
   font-weight: 600;
 }
 
@@ -264,12 +307,12 @@ nav a:hover {
 }
 
 .about-icon {
-  font-size: 48px;
-  margin-bottom: 12px;
+  font-size: 28px;
+  margin-bottom: 16px;
 }
 
 .about-box p {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-light);
   line-height: 1.7;
 }
@@ -277,68 +320,77 @@ nav a:hover {
 /* ===== FOOTER ===== */
 footer {
   background: var(--text);
-  color: #b2bec3;
+  color: #DFE3E5;
   text-align: center;
-  padding: 30px 24px;
-  font-size: 13px;
-  margin-top: 40px;
+  padding: 32px 24px;
+  font-size: 14px;
+  margin-top: 48px;
 }
 
 footer a {
-  color: #b2bec3;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  color: #DFE3E5;
+}
+
+.footer-note {
+  margin-top: 8px;
 }
 
 /* ===== ARTICLE PAGE ===== */
 .article-container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 40px 24px;
+  padding: 48px 24px;
   display: grid;
   grid-template-columns: 1fr 300px;
-  gap: 40px;
+  gap: 48px;
 }
 
 article {
   background: var(--white);
-  border-radius: 12px;
-  padding: 36px;
+  border-radius: 8px;
+  padding: 32px;
   box-shadow: var(--shadow);
 }
 
 .article-header {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .article-tag {
+  line-height: 1.4;
   display: inline-block;
-  background: var(--green-light);
-  color: var(--green);
-  font-size: 12px;
+  background: var(--surface);
+  color: var(--text-light);
+  font-size: 14px;
   font-weight: 600;
-  padding: 4px 12px;
+  padding: 4px 16px;
   border-radius: 20px;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .article-title {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.5;
   color: var(--text);
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .article-meta {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-light);
 }
 
 .article-lead {
-  background: var(--green-light);
+  background: var(--surface);
   border-left: 4px solid var(--green);
-  padding: 16px 20px;
+  padding: 16px 24px;
   border-radius: 0 8px 8px 0;
-  font-size: 15px;
+  font-size: 16px;
   margin-bottom: 32px;
   line-height: 1.8;
 }
@@ -346,30 +398,30 @@ article {
 article h2 {
   font-size: 20px;
   font-weight: 700;
-  color: var(--green);
-  margin: 36px 0 16px;
-  padding: 10px 16px;
-  background: var(--green-light);
-  border-radius: 6px;
+  color: var(--text);
+  margin: 32px 0 16px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-radius: 8px;
 }
 
 article h3 {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text);
-  margin: 24px 0 12px;
+  margin: 24px 0 16px;
   border-bottom: 2px dashed var(--border);
-  padding-bottom: 6px;
+  padding-bottom: 8px;
 }
 
 article p {
   margin-bottom: 16px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 article ul, article ol {
-  margin: 12px 0 20px 24px;
-  font-size: 15px;
+  margin: 16px 0 24px 24px;
+  font-size: 16px;
 }
 
 article li {
@@ -379,11 +431,11 @@ article li {
 /* ===== PRODUCT CARD ===== */
 .product-card {
   border: 2px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
+  border-radius: 8px;
+  padding: 24px;
   margin: 24px 0;
   display: flex;
-  gap: 20px;
+  gap: 24px;
   align-items: flex-start;
   background: var(--white);
   transition: border-color 0.2s;
@@ -394,9 +446,9 @@ article li {
 }
 
 .product-rank {
-  background: var(--green);
-  color: white;
-  font-size: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
   font-weight: 700;
   width: 40px;
   height: 40px;
@@ -407,19 +459,20 @@ article li {
   flex-shrink: 0;
 }
 
-.product-rank.gold { background: #F4A261; }
-.product-rank.silver { background: #95a5a6; }
-.product-rank.bronze { background: #cd7f32; }
+.product-rank.top {
+  background: var(--green);
+  color: var(--white);
+}
 
 .product-img-area {
   width: 100px;
   height: 100px;
-  background: var(--green-light);
+  background: var(--surface);
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 36px;
+  font-size: 28px;
   flex-shrink: 0;
 }
 
@@ -430,101 +483,108 @@ article li {
 .product-name {
   font-size: 16px;
   font-weight: 700;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .product-desc {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-light);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   line-height: 1.6;
 }
 
 .product-price {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  color: #E74C3C;
-  margin-bottom: 10px;
+  color: var(--text);
+  margin-bottom: 8px;
 }
 
 .product-price span {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-light);
   font-weight: 400;
-}
-
-.btn-amazon {
-  display: inline-block;
-  background: #FF9900;
-  color: white;
-  padding: 8px 20px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: background 0.2s;
-}
-
-.btn-amazon:hover {
-  background: #e68a00;
-  text-decoration: none;
 }
 
 .merit-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .merit-tag {
-  background: #EBF5FB;
-  color: #2980B9;
-  font-size: 11px;
-  padding: 3px 10px;
+  line-height: 1.4;
+  background: var(--surface);
+  color: var(--text-light);
+  font-size: 14px;
+  padding: 4px 8px;
   border-radius: 20px;
   font-weight: 600;
 }
 
 /* ===== POINT BOX ===== */
 .point-box {
-  background: #FFF9F0;
-  border: 2px solid var(--orange);
-  border-radius: 10px;
-  padding: 20px;
+  background: var(--white);
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  padding: 24px;
   margin: 24px 0;
 }
 
 .point-box-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--orange);
-  margin-bottom: 10px;
+  color: var(--green);
+  margin-bottom: 8px;
 }
 
 .point-box ul {
-  margin: 0 0 0 20px;
+  margin: 0 0 0 24px;
 }
 
 /* ===== SUMMARY BOX ===== */
 .summary-box {
-  background: var(--green-light);
-  border-radius: 10px;
-  padding: 20px 24px;
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 24px 24px;
   margin: 32px 0;
 }
 
 .summary-box h4 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--green);
-  margin-bottom: 10px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.summary-total {
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ===== NOTES ===== */
+.disclosure {
+  margin-top: 32px;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.sidebar-note {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--text-light);
 }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .container, .article-container {
     grid-template-columns: 1fr;
-    padding: 20px 16px;
+    padding: 24px 16px;
   }
 
   .card-grid {
@@ -532,11 +592,11 @@ article li {
   }
 
   .hero h1 {
-    font-size: 24px;
+    font-size: 28px;
   }
 
   article {
-    padding: 20px;
+    padding: 24px;
   }
 
   .article-title {
